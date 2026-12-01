@@ -3295,9 +3295,8 @@ class ContractController extends AbstractController
 			$users[] = $extraCTH;
 		}
 
-	
 		$userData = [];
-		foreach ($users as $user) {
+		foreach ($users as $key =>$user) {
 			$userData[] = [ 
 				'id' => $user->getId(),
 				'names' => $user->getNames(),
@@ -4031,9 +4030,24 @@ class ContractController extends AbstractController
 			-- Experiencia docente
 			LEFT JOIN teaching_experience te ON u.id = te.user_id
 
-			WHERE (r.period IS NOT NULL OR dr.period IS NOT NULL) 
+			WHERE 
+				(r.period IS NOT NULL OR dr.period IS NOT NULL)
+				OR u.identification IN (
+					'79737751', '1085278685', '1085334503', '1085299477', 
+					'1085293813', '1085278208', '13013054', '1004543288', 
+					'1085336790', '98400008', '1085292308'
+				)
 			GROUP BY u.id
-			ORDER BY u.names ASC;
+			ORDER BY 
+				CASE 
+					WHEN u.identification IN (
+						'79737751', '1085278685', '1085334503', '1085299477', 
+						'1085293813', '1085278208', '13013054', '1004543288', 
+						'1085336790', '98400008', '1085292308'
+					) THEN 1 
+					ELSE 0 
+				END ASC,
+				u.names ASC
 	  ";
   
    	  // Ejecutar la consulta con el periodo como parámetro
